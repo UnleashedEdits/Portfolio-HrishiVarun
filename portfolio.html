@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- =========================================================
+       HRISHI'S PROJECTS — UNLEASHED EDITS PORTFOLIO
+       HOW TO EDIT:
+       1. Go to the section called "EDIT ONLY THIS SECTION".
+       2. Paste your Google Drive preview links.
+       3. Change the project titles and descriptions.
+       4. Do not edit the CSS unless you want to redesign the page.
+  ========================================================== -->
+
+  <title>Hrishi's Projects | Unleashed Edits</title>
+
+  <style>
+    :root {
+      --bg: #09090d;
+      --text: #f7f7fb;
+      --muted: #a7a8b5;
+      --line: rgba(255,255,255,0.10);
+      --accent: #8c5cff;
+      --accent2: #00d9ff;
+      --card: rgba(255,255,255,0.035);
+      --shadow: 0 20px 70px rgba(0,0,0,.42);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 0%, rgba(140,92,255,.18), transparent 32rem),
+        radial-gradient(circle at 90% 25%, rgba(0,217,255,.12), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      line-height: 1;
+    }
+
+    .brand strong {
+      font-size: 1rem;
+      letter-spacing: .05em;
+      text-transform: uppercase;
+    }
+
+    .brand span {
+      color: var(--muted);
+      font-size: .76rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      color: var(--text);
+      text-decoration: none;
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: .88rem;
+      transition: .2s ease;
+    }
+
+    .nav-link:hover {
+      transform: translateY(-2px);
+      border-color: rgba(140,92,255,.7);
+      background: rgba(140,92,255,.11);
+    }
+
+    header {
+      padding: 82px 0 54px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      border: 1px solid rgba(140,92,255,.42);
+      background: rgba(140,92,255,.11);
+      border-radius: 999px;
+      padding: 8px 13px;
+      color: #d8caff;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 100%;
+      background: var(--accent2);
+      box-shadow: 0 0 16px var(--accent2);
+    }
+
+    h1 {
+      margin: 20px 0 16px;
+      font-size: clamp(2.7rem, 7vw, 6.1rem);
+      line-height: .98;
+      letter-spacing: -.055em;
+    }
+
+    .gradient {
+      background: linear-gradient(95deg, #fff 18%, #bda4ff 52%, #6eeaff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      width: min(650px, 100%);
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.16rem);
+      line-height: 1.7;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin: 28px 0 20px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      letter-spacing: -.035em;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .shorts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .project,
+    .wide-video,
+    .wide-info,
+    .about {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015));
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .project {
+      transition: transform .22s ease, border-color .22s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-7px);
+      border-color: rgba(140,92,255,.62);
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      background:
+        linear-gradient(145deg, rgba(140,92,255,.68), rgba(0,217,255,.16)),
+        #191924;
+    }
+
+    .video-frame.empty::after {
+      content: "Paste your Google Drive preview link in the EDIT section";
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: rgba(255,255,255,.88);
+      text-align: center;
+      font-size: .9rem;
+      background:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,.04) 0 14px, transparent 14px 28px);
+    }
+
+    .video-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .project-info {
+      padding: 18px 18px 20px;
+    }
+
+    .project-num {
+      color: #bca9ff;
+      font-size: .74rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .project h3,
+    .wide-info h3 {
+      margin: 8px 0 8px;
+      letter-spacing: -.02em;
+    }
+
+    .project h3 {
+      font-size: 1.18rem;
+    }
+
+    .project p,
+    .wide-info p,
+    .about p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .wide-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(260px, .85fr);
+      gap: 18px;
+      align-items: stretch;
+      padding-bottom: 82px;
+    }
+
+    .wide-video .video-frame {
+      aspect-ratio: 16 / 9;
+      height: 100%;
+    }
+
+    .wide-info {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .wide-info h3 {
+      font-size: 1.35rem;
+    }
+
+    .about {
+      margin-bottom: 34px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 24px;
+      background: rgba(255,255,255,.026);
+    }
+
+    .about h2 {
+      margin: 0 0 10px;
+      font-size: 1.7rem;
+      letter-spacing: -.035em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-content: center;
+    }
+
+    .tag {
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #dedee8;
+      font-size: .83rem;
+      background: rgba(255,255,255,.035);
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 24px 0 36px;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      font-size: .86rem;
+    }
+
+    @media (max-width: 900px) {
+      .shorts-grid {
+        grid-template-columns: 1fr;
+        max-width: 390px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .wide-grid {
+        grid-template-columns: 1fr;
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .wrap {
+        width: min(100% - 28px, 1160px);
+      }
+
+      nav {
+        padding: 18px 0;
+      }
+
+      header {
+        padding: 64px 0 40px;
+      }
+
+      .section-head {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="wrap">
+
+    <!-- =========================================================
+         EDIT ONLY THIS SECTION
+         Paste Google Drive preview links below.
+
+         IMPORTANT:
+         Your link must look like this:
+         https://drive.google.com/file/d/FILE_ID/preview
+
+         If your share link looks like this:
+         https://drive.google.com/file/d/FILE_ID/view?usp=sharing
+
+         Change only the ending:
+         /view?usp=sharing  →  /preview
+    ========================================================== -->
+
+    <script>
+      const portfolio = {
+        name: "Hrishi Varun S.",
+        brand: "Unleashed Edits",
+        pageTitle: "Hrishi’s Projects",
+        subtitle: "A selection of video edits, colour grading, and motion-focused projects by Unleashed Edits.",
+
+        shorts: [
+          {
+            label: "Talking Head Professional Edit - Short Form Video",
+            title: "Professional Talking Head Video Type Showcase",
+            description: "Polished talking head edit with professional colour grading, smooth transitions, and dynamic pacing for maximum viewer engagement.",
+            drivePreviewLink: "https://drive.google.com/file/d/1i-mf46mg9Z-KnqdNFca74JyHl0F4tmDG/preview"
+          },
+          {
+            label: "Motivational Reel Style - Motion Design/Talking Head",
+            title: "Motivational Reel Showcase",
+            description: "Dynamic motion design combined with engaging talking head footage to inspire and motivate viewers with powerful messaging.",
+            drivePreviewLink: "https://drive.google.com/file/d/1Te1hTvNsGGQbw2UXr-0av4J8BnHCBLoI/preview"
+          },
+          {
+            label: "Gemini Ad Recreation - Motion Design",
+            title: "SAAS Motion Design Showcase",
+            description: "Polished motion design showcasing smooth transitions, typography, and visual effects for modern SaaS advertising.",
+            drivePreviewLink: "https://drive.google.com/file/d/19MXLau5YSP9TekklCH2sBw3vvGgX5a33/preview"
+          }
+        ],
+
+        landscape: {
+          label: "Time and Space Flowing - 3D Render/Motion Design",
+          title: "3D Motion Render Showcase",
+          description: "Immersive 3D animation with cinematic colour grading, exploring the intersection of space and time through fluid motion.",
+          drivePreviewLink: "https://drive.google.com/file/d/1QIbbxKHC4goO55dOq7SPk5gVJ8KZOUEM/preview"
+        },
+
+        about: "I create energetic, polished edits with cinematic pacing, colour grading, motion design, and attention to detail. This portfolio shows a few examples of my work.",
+
+        tags: ["Video Editing", "Colour Grading", "Motion Design", "Short-form Video"]
+      };
+    </script>
+
+    <!-- =========================================================
+         DO NOT EDIT BELOW THIS LINE UNLESS YOU WANT TO REDESIGN
+    ========================================================== -->
+
+    <nav>
+      <div class="brand">
+        <strong id="brandName">Unleashed Edits</strong>
+        <span id="creatorName">Hrishi Varun S.</span>
+      </div>
+      <a class="nav-link" href="#projects">View Projects</a>
+    </nav>
+
+    <header>
+      <div class="eyebrow"><span class="dot"></span> Editing Portfolio</div>
+      <h1><span id="pageMain">Hrishi’s</span> <span class="gradient">Projects</span></h1>
+      <p class="subtitle" id="subtitleText"></p>
+    </header>
+
+    <section id="projects">
+      <div class="section-head">
+        <h2>Featured Work</h2>
+        <p>Three shorts and one 16:9 video</p>
+      </div>
+
+      <div class="shorts-grid" id="shortsGrid"></div>
+
+      <div class="wide-grid">
+        <div class="wide-video">
+          <div class="video-frame" id="landscapeFrame"></div>
+        </div>
+
+        <div class="wide-info">
+          <div class="project-num" id="landscapeLabel"></div>
+          <h3 id="landscapeTitle"></h3>
+          <p id="landscapeDescription"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div>
+        <h2 id="aboutTitle">Unleashed Edits</h2>
+        <p id="aboutText"></p>
+      </div>
+      <div class="tags" id="tags"></div>
+    </section>
+
+    <footer>
+      <span>© 2026 <span id="footerBrand">Unleashed Edits</span></span>
+      <span>Created by <span id="footerName">Hrishi Varun S.</span></span>
+    </footer>
+  </main>
+
+  <script>
+    function createVideoFrame(link) {
+      const frame = document.createElement("div");
+      frame.className = "video-frame";
+
+      if (!link || link.trim() === "") {
+        frame.classList.add("empty");
+        return frame;
+      }
+
+      const iframe = document.createElement("iframe");
+      iframe.src = link;
+      iframe.allow = "autoplay; fullscreen";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+
+      frame.appendChild(iframe);
+      return frame;
+    }
+
+    function renderPortfolio() {
+      document.title = `${portfolio.pageTitle} | ${portfolio.brand}`;
+      document.getElementById("brandName").textContent = portfolio.brand;
+      document.getElementById("creatorName").textContent = portfolio.name;
+      document.getElementById("pageMain").textContent = portfolio.pageTitle.replace(" Projects", "");
+      document.getElementById("subtitleText").textContent = portfolio.subtitle;
+
+      const shortsGrid = document.getElementById("shortsGrid");
+      shortsGrid.innerHTML = "";
+
+      portfolio.shorts.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "project";
+
+        card.appendChild(createVideoFrame(item.drivePreviewLink));
+
+        const info = document.createElement("div");
+        info.className = "project-info";
+        info.innerHTML = `
+          <div class="project-num">${item.label}</div>
+          <h3>${item.title}</h3>
+          <p>${item.description}</p>
+        `;
+
+        card.appendChild(info);
+        shortsGrid.appendChild(card);
+      });
+
+      const landscapeFrame = document.getElementById("landscapeFrame");
+      landscapeFrame.replaceWith(createVideoFrame(portfolio.landscape.drivePreviewLink));
+      const newLandscapeFrame = document.querySelector(".wide-video .video-frame");
+      newLandscapeFrame.id = "landscapeFrame";
+
+      document.getElementById("landscapeLabel").textContent = portfolio.landscape.label;
+      document.getElementById("landscapeTitle").textContent = portfolio.landscape.title;
+      document.getElementById("landscapeDescription").textContent = portfolio.landscape.description;
+
+      document.getElementById("aboutTitle").textContent = portfolio.brand;
+      document.getElementById("aboutText").textContent = portfolio.about;
+
+      const tags = document.getElementById("tags");
+      tags.innerHTML = "";
+      portfolio.tags.forEach((tagText) => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = tagText;
+        tags.appendChild(tag);
+      });
+
+      document.getElementById("footerBrand").textContent = portfolio.brand;
+      document.getElementById("footerName").textContent = portfolio.name;
+    }
+
+    renderPortfolio();
+  </script>
+</body>
+</html>
