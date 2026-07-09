@@ -4,15 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <!-- =========================================================
-       HRISHI'S PROJECTS — UNLEASHED EDITS PORTFOLIO
-       HOW TO EDIT:
-       1. Go to the section called "EDIT ONLY THIS SECTION".
-       2. Paste your Google Drive preview links.
-       3. Change the project titles and descriptions.
-       4. Do not edit the CSS unless you want to redesign the page.
-  ========================================================== -->
-
   <title>Hrishi's Projects | Unleashed Edits</title>
 
   <style>
@@ -23,7 +14,6 @@
       --line: rgba(255,255,255,0.10);
       --accent: #8c5cff;
       --accent2: #00d9ff;
-      --card: rgba(255,255,255,0.035);
       --shadow: 0 20px 70px rgba(0,0,0,.42);
     }
 
@@ -204,6 +194,11 @@
         #191924;
     }
 
+    .wide-video .video-frame {
+      aspect-ratio: 16 / 9;
+      height: auto;
+    }
+
     .video-frame.empty::after {
       content: "Paste your Google Drive preview link in the EDIT section";
       position: absolute;
@@ -218,9 +213,20 @@
         repeating-linear-gradient(-45deg, rgba(255,255,255,.04) 0 14px, transparent 14px 28px);
     }
 
-    .video-frame iframe {
+    /* Google Drive crop fix */
+    .drive-crop {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .drive-crop iframe {
+      position: absolute;
+      left: 0;
+      top: -54px;
       width: 100%;
-      height: 100%;
+      height: calc(100% + 54px);
       border: 0;
       display: block;
     }
@@ -261,11 +267,6 @@
       gap: 18px;
       align-items: stretch;
       padding-bottom: 82px;
-    }
-
-    .wide-video .video-frame {
-      aspect-ratio: 16 / 9;
-      height: auto;
     }
 
     .wide-info {
@@ -446,9 +447,9 @@
         max-width: 100%;
       }
 
+      /* Important phone fix for 16:9 Drive video */
       .wide-video .video-frame {
-        aspect-ratio: 16 / 9;
-        height: auto;
+        aspect-ratio: 16 / 10;
       }
 
       .wide-info {
@@ -483,6 +484,12 @@
         padding: 20px 0 28px;
         font-size: 0.75rem;
       }
+
+      /* Stronger Google Drive UI crop on phone */
+      .drive-crop iframe {
+        top: -64px;
+        height: calc(100% + 64px);
+      }
     }
 
     @media (max-width: 380px) {
@@ -502,6 +509,10 @@
       .project-info {
         padding: 12px;
       }
+
+      .wide-video .video-frame {
+        aspect-ratio: 16 / 11;
+      }
     }
   </style>
 </head>
@@ -511,17 +522,6 @@
 
     <!-- =========================================================
          EDIT ONLY THIS SECTION
-         Paste Google Drive preview links below.
-
-         IMPORTANT:
-         Your link must look like this:
-         https://drive.google.com/file/d/FILE_ID/preview
-
-         If your share link looks like this:
-         https://drive.google.com/file/d/FILE_ID/view?usp=sharing
-
-         Change only the ending:
-         /view?usp=sharing  →  /preview
     ========================================================== -->
 
     <script>
@@ -564,10 +564,6 @@
         tags: ["Video Editing", "Colour Grading", "Motion Design", "Short-form Video"]
       };
     </script>
-
-    <!-- =========================================================
-         DO NOT EDIT BELOW THIS LINE UNLESS YOU WANT TO REDESIGN
-    ========================================================== -->
 
     <nav>
       <div class="brand">
@@ -628,13 +624,18 @@
         return frame;
       }
 
+      const crop = document.createElement("div");
+      crop.className = "drive-crop";
+
       const iframe = document.createElement("iframe");
       iframe.src = link;
       iframe.allow = "autoplay; fullscreen";
       iframe.allowFullscreen = true;
       iframe.loading = "lazy";
 
-      frame.appendChild(iframe);
+      crop.appendChild(iframe);
+      frame.appendChild(crop);
+
       return frame;
     }
 
